@@ -10,11 +10,9 @@ RUN apt-get update && apt-get install -y \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Android SDK setup
+# Android SDK configuration
 ENV ANDROID_HOME=/opt/android-sdk
 ENV ANDROID_SDK_ROOT=/opt/android-sdk
-
-ENV PATH="${PATH}:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools"
 
 RUN mkdir -p ${ANDROID_HOME}/cmdline-tools
 
@@ -29,20 +27,23 @@ RUN mv ${ANDROID_HOME}/cmdline-tools/cmdline-tools \
 
 RUN rm /tmp/android-tools.zip
 
-# Accept Android licenses
-RUN yes | sdkmanager --licenses || true
+# Configure PATH
+ENV PATH="${PATH}:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools"
 
 # Install Android SDK
+RUN yes | sdkmanager --licenses
+
 RUN sdkmanager \
     "platform-tools" \
     "platforms;android-35" \
     "build-tools;35.0.0"
 
+# Project setup
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install --omit=dev
+RUN npm install
 
 COPY . .
 
