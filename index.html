@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chetan App Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h2>🚀 Chetan App Builder</h2>
+    <p>Website & Game to Android APK Converter</p>
+</header>
+
+<main class="container">
+
+    <section class="card">
+        <h2>Create New App</h2>
+
+        <label>App Name</label>
+        <input type="text" id="appName"
+        placeholder="Enter your app name">
+
+        <label>Website / Game URL</label>
+        <input type="url" id="gameUrl"
+        placeholder="https://example.com">
+
+        <div class="divider">OR</div>
+
+        <label>Upload ZIP File</label>
+        <input type="file" id="zipFile"
+        accept=".zip">
+
+        <label>Upload App Icon</label>
+        <input type="file" id="appIcon"
+        accept="image/png,image/jpeg,image/webp">
+
+        <div class="preview">
+            <img id="iconPreview"
+            src=""
+            alt="App icon preview"
+            hidden>
+        </div>
+
+        <label class="switch-label">
+            <input type="checkbox" id="fullscreen" checked>
+            Fullscreen Mode
+        </label>
+
+        <label class="switch-label">
+            <input type="checkbox" id="noAds" checked>
+            No Extra Advertisements
+        </label>
+
+        <button id="createBtn" onclick="createApp()">
+            CREATE ANDROID APP
+        </button>
+
+        <p id="status"></p>
+    </section>
+
+    <section class="card">
+        <h2>Update Existing App</h2>
+
+        <label>Upload Updated ZIP</label>
+        <input type="file" id="updateZip"
+        accept=".zip">
+
+        <button onclick="updateApp()">
+            UPDATE APP
+        </button>
+
+        <p id="updateStatus"></p>
+    </section>
+
+    <section class="card">
+        <h2>Download Your App</h2>
+
+        <button class="download" disabled>
+            DOWNLOAD APK
+        </button>
+
+        <button class="download" disabled>
+            DOWNLOAD AAB
+        </button>
+
+        <p>APK downloads will be available after successful building.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Chetan App Builder</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
