@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d19;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.header {
+    text-align: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #111d35, #172d52);
+    border-bottom: 2px solid #2563eb;
+}
+
+.header h2 {
+    font-size: 27px;
+    color: #60a5fa;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: #111827;
+    border: 1px solid #263750;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.card h2 {
+    color: #60a5fa;
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 8px;
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="file"] {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #080d19;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #3b82f6;
+}
+
+.divider {
+    text-align: center;
+    margin: 20px;
+    color: #94a3b8;
+    font-weight: bold;
+}
+
+.preview {
+    text-align: center;
+    margin: 15px;
+}
+
+.preview img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 2px solid #3b82f6;
+}
+
+.switch-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.switch-label input {
+    width: 19px;
+    height: 19px;
+    accent-color: #3b82f6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.download {
+    background: #15803d;
+    margin-top: 12px;
+}
+
+#status,
+#updateStatus {
+    margin-top: 15px;
+    text-align: center;
+    color: #4ade80;
+    font-size: 14px;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #64748b;
+}
+
+@media (max-width: 480px) {
+    .header h2 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
