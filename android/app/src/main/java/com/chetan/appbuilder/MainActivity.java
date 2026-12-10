@@ -3,21 +3,22 @@ package com.chetan.appbuilder;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
-import android.view.Window;
-import android.view.WindowManager;
 
 public class MainActivity extends Activity {
 
     private WebView webView;
 
+    private static final String APP_URL =
+        "https://chetandp832-create.github.io/block-blast-app/";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Fullscreen mode
         getWindow().setFlags(
             WindowManager.LayoutParams.FLAG_FULLSCREEN,
             WindowManager.LayoutParams.FLAG_FULLSCREEN
@@ -27,7 +28,6 @@ public class MainActivity extends Activity {
             View.SYSTEM_UI_FLAG_FULLSCREEN
             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
             | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         );
 
         webView = new WebView(this);
@@ -39,21 +39,7 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient());
 
-        String appUrl = getIntent().getStringExtra("APP_URL");
-
-        if (appUrl != null &&
-            (appUrl.startsWith("https://") ||
-             appUrl.startsWith("http://"))) {
-
-            webView.loadUrl(appUrl);
-
-        } else {
-            webView.loadData(
-                "<h2>Chetan App Builder</h2><p>App URL is not configured yet.</p>",
-                "text/html",
-                "UTF-8"
-            );
-        }
+        webView.loadUrl(APP_URL);
     }
 
     @Override
