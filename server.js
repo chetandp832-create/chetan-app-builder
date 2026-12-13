@@ -15,6 +15,7 @@ const { promisify } = require("util");
 const execFileAsync = promisify(execFile);
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 
 const ROOT_DIR = __dirname;
