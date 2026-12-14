@@ -12,9 +12,6 @@ public class MainActivity extends Activity {
 
     private WebView webView;
 
-    private static final String APP_URL =
-        "https://chetandp832-create.github.io/block-blast-app/";
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -25,9 +22,9 @@ public class MainActivity extends Activity {
         );
 
         getWindow().getDecorView().setSystemUiVisibility(
-            View.SYSTEM_UI_FLAG_FULLSCREEN
-            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-            | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            View.SYSTEM_UI_FLAG_FULLSCREEN |
+            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
         );
 
         webView = new WebView(this);
@@ -39,7 +36,12 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient());
 
-        webView.loadUrl(APP_URL);
+        String appUrl = BuildConfig.APP_URL;
+        if (appUrl == null || appUrl.trim().isEmpty()) {
+            appUrl = "https://example.com";
+        }
+
+        webView.loadUrl(appUrl);
     }
 
     @Override

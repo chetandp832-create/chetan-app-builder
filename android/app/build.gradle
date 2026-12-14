@@ -10,9 +10,14 @@ android {
         applicationId 'com.chetan.appbuilder'
         minSdk 23
         targetSdk 35
-
         versionCode 1
         versionName '1.0'
+
+        buildConfigField "String", "APP_URL", "\"${project.findProperty('APP_URL') ?: 'https://example.com'}\""
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     compileOptions {
