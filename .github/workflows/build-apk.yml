@@ -40,7 +40,8 @@ jobs:
       - name: Install Android SDK
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
+      - name: Install Image Processing
+        run: python3 -m pip install Pillow
       - name: Download Custom App Icon
         if: ${{ inputs.app_icon != '' }}
         env:
