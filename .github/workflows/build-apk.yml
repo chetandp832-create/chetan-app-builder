@@ -13,6 +13,11 @@ on:
         required: true
         default: "https://example.com/"
 
+      app_icon:
+        description: "Optional custom app icon URL"
+        required: false
+        default: ""
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,6 +40,51 @@ jobs:
       - name: Install Android SDK
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Download Custom App Icon
+        if: ${{ inputs.app_icon != '' }}
+        env:
+          ICON_URL: ${{ inputs.app_icon }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import urllib.request
+          import io
+          from PIL import Image
+
+          url = os.environ["ICON_URL"]
+
+          request = urllib.request.Request(
+              url,
+              headers={"User-Agent": "ChetanAppBuilder"}
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              data = response.read(5 * 1024 * 1024 + 1)
+
+          if len(data) > 5 * 1024 * 1024:
+              raise SystemExit("Icon file is larger than 5 MB")
+
+          image = Image.open(io.BytesIO(data)).convert("RGBA")
+          image.thumbnail((512, 512))
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192
+          }
+
+          for folder, size in sizes.items():
+              path = f"android/app/src/main/res/{folder}"
+              os.makedirs(path, exist_ok=True)
+
+              icon = image.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(f"{path}/ic_launcher.png")
+
+          print("Custom icon installed successfully")
+          PY
 
       - name: Build APK
         run: |
