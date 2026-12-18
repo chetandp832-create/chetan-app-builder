@@ -2,9 +2,19 @@ plugins {
     id 'com.android.application'
 }
 
+def appUrl = providers.gradleProperty("APP_URL")
+        .getOrElse("https://example.com/")
+
+def appName = providers.gradleProperty("APP_NAME")
+        .getOrElse("Chetan App")
+
 android {
     namespace 'com.chetan.appbuilder'
     compileSdk 35
+
+    buildFeatures {
+        buildConfig true
+    }
 
     defaultConfig {
         applicationId 'com.chetan.appbuilder'
@@ -13,6 +23,9 @@ android {
 
         versionCode 1
         versionName '1.0'
+
+        buildConfigField "String", "APP_URL", "\"${appUrl}\""
+        manifestPlaceholders = [appLabel: appName]
     }
 
     compileOptions {
