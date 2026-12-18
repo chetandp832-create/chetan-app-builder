@@ -2,6 +2,16 @@ name: Chetan App APK Builder
 
 on:
   workflow_dispatch:
+    inputs:
+      app_name:
+        description: "Enter App Name"
+        required: true
+        default: "Chetan App"
+
+      app_url:
+        description: "Enter Website URL"
+        required: true
+        default: "https://example.com/"
 
 jobs:
   build:
@@ -30,7 +40,9 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug \
+            -PAPP_NAME="${{ inputs.app_name }}" \
+            -PAPP_URL="${{ inputs.app_url }}"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
