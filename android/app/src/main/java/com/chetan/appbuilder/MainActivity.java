@@ -12,9 +12,6 @@ public class MainActivity extends Activity {
 
     private WebView webView;
 
-    private static final String APP_URL =
-        "https://chetandp832-create.github.io/block-blast-app/";
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,7 +36,7 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient());
 
-        webView.loadUrl(APP_URL);
+        webView.loadUrl(BuildConfig.APP_URL);
     }
 
     @Override
