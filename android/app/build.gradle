@@ -8,6 +8,9 @@ def appUrl = providers.gradleProperty("APP_URL")
 def appName = providers.gradleProperty("APP_NAME")
         .getOrElse("Chetan App")
 
+def appMode = providers.gradleProperty("APP_MODE")
+        .getOrElse("url")
+
 android {
     namespace 'com.chetan.appbuilder'
     compileSdk 35
@@ -25,6 +28,8 @@ android {
         versionName '1.0'
 
         buildConfigField "String", "APP_URL", "\"${appUrl}\""
+        buildConfigField "String", "APP_MODE", "\"${appMode}\""
+
         manifestPlaceholders = [appLabel: appName]
     }
 
