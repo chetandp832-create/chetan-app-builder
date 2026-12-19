@@ -2,6 +2,21 @@ name: Chetan App APK Builder
 
 on:
   workflow_dispatch:
+    inputs:
+      app_name:
+        description: "Enter App Name"
+        required: true
+        default: "Chetan App"
+
+      app_url:
+        description: "Enter Website URL"
+        required: true
+        default: "https://example.com/"
+
+      app_icon:
+        description: "Optional Custom App Icon URL"
+        required: false
+        default: ""
 
 jobs:
   build:
@@ -26,11 +41,67 @@ jobs:
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Install Image Processing
+        run: python3 -m pip install Pillow
+
+      - name: Download Custom App Icon
+        if: ${{ inputs.app_icon != '' }}
+        env:
+          ICON_URL: ${{ inputs.app_icon }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import urllib.request
+          import io
+          from PIL import Image
+
+          url = os.environ["ICON_URL"]
+
+          request = urllib.request.Request(
+              url,
+              headers={"User-Agent": "ChetanAppBuilder"}
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              data = response.read(5 * 1024 * 1024 + 1)
+
+          if len(data) > 5 * 1024 * 1024:
+              raise SystemExit("Icon file is larger than 5 MB")
+
+          image = Image.open(io.BytesIO(data)).convert("RGBA")
+          image.thumbnail((512, 512))
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192
+          }
+
+          for folder, size in sizes.items():
+              path = f"android/app/src/main/res/{folder}"
+              os.makedirs(path, exist_ok=True)
+
+              icon = image.resize(
+                  (size, size),
+                  Image.Resampling.LANCZOS
+              )
+              icon.save(f"{path}/ic_launcher.png")
+
+          print("Custom icon installed successfully")
+          PY
+
       - name: Build APK
+        env:
+          APP_NAME: ${{ inputs.app_name }}
+          APP_URL: ${{ inputs.app_url }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug \
+            -PAPP_NAME="$APP_NAME" \
+            -PAPP_URL="$APP_URL"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
