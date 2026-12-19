@@ -7,13 +7,11 @@ import android.view.WindowManager;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
+import android.webkit.WebChromeClient;
 
 public class MainActivity extends Activity {
 
     private WebView webView;
-
-    private static final String APP_URL =
-        "https://chetandp832-create.github.io/block-blast-app/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,10 +34,16 @@ public class MainActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(true);
 
+        webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient());
 
-        webView.loadUrl(APP_URL);
+        if ("zip".equals(BuildConfig.APP_MODE)) {
+            webView.loadUrl("file:///android_asset/site/index.html");
+        } else {
+            webView.loadUrl(BuildConfig.APP_URL);
+        }
     }
 
     @Override
